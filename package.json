@@ -10,19 +10,20 @@
     "build": "tsx scripts/build-index.ts && next build",
     "build:index": "tsx scripts/build-index.ts",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "spider:new": "tsx src/spider/new_page_spider.ts",
     "spider:update": "tsx src/spider/update_page_spider.ts",
     "spider:apollo": "tsx src/spider/apolloDocSpider.ts"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "@types/react": "19.3.0",
     "eslint": "10",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "16.4.3",
     "tsx": "^4.19.3",
     "tw-animate-css": "^1.2.8",
-    "typescript": "7.0"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "dependencies": {
     "@orama/orama": "^3.1.0",
@@ -30,7 +31,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.0.0",
-    "next": "^15.3.1",
+    "next": "^16.0.0",
     "postcss": "^8.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -39,10 +40,18 @@
     "tailwindcss": "^4.1.4"
   },
   "optionalDependencies": {
-    "axios": "^1.9.0",
+    "axios": "^1.21.0",
     "cheerio": "^1.0.0",
-    "jsdom": "^30.0.0",
-    "meilisearch": "^0.60.0",
+    "jsdom": "^31.0.0",
+    "meilisearch": "^0.62.0",
     "puppeteer": "^25.0.0"
+  },
+  "resolutions": {
+    "postcss": "8.5.34",
+    "follow-redirects": "1.16.3",
+    "cheerio/undici": "7.30.2",
+    "@eslint/config-array/minimatch": "11.0.10",
+    "@typescript-eslint/typescript-estree/minimatch": "11.0.10",
+    "eslint/minimatch": "11.0.10"
   }
 }

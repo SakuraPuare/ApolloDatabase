@@ -1,6 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, Suspense } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useSyncExternalStore,
+  Suspense,
+} from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { searchArticles, preloadIndex } from "@/lib/search";
 import type { ArticleDocument } from "@/lib/types";
@@ -11,6 +18,24 @@ import { SiGithub } from "react-icons/si";
 
 type SortMode = "relevance" | "time" | "views";
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("themechange", callback);
+  return () => window.removeEventListener("themechange", callback);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function loadSearchHistory(): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("search-history") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 function SearchApp() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -20,32 +45,35 @@ function SearchApp() {
   const page = parseInt(searchParams.get("page") || "1", 10);
   const limit = 20;
 
-  const [results, setResults] = useState<ArticleDocument[]>([]);
-  const [totalHits, setTotalHits] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [searchResult, setSearchResult] = useState<{
+    key: string;
+    hits: ArticleDocument[];
+    totalHits: number;
+  } | null>(null);
   const [indexReady, setIndexReady] = useState(false);
   const [indexProgress, setIndexProgress] = useState(0);
   const [inputValue, setInputValue] = useState(query);
+  const [prevQuery, setPrevQuery] = useState(query);
   const [sortMode, setSortMode] = useState<SortMode>(sortParam);
   const [showHistory, setShowHistory] = useState(false);
-  const [searchHistory, setSearchHistory] = useState<string[]>([]);
-  const [dark, setDark] = useState(false);
+  const [searchHistory, setSearchHistory] =
+    useState<string[]>(loadSearchHistory);
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    () => false
+  );
 
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // Load theme
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+  const searchKey = `${query}\u0000${sortMode}`;
 
-  // Load search history
-  useEffect(() => {
-    try {
-      const h = JSON.parse(localStorage.getItem("search-history") || "[]");
-      setSearchHistory(h);
-    } catch {}
-  }, []);
+  // Sync input with URL
+  if (query !== prevQuery) {
+    setPrevQuery(query);
+    setInputValue(query);
+  }
 
   // Preload index with progress simulation
   useEffect(() => {
@@ -65,20 +93,25 @@ function SearchApp() {
   // Search execution
   useEffect(() => {
     if (!indexReady) return;
-    setLoading(true);
+    let cancelled = false;
 
-    searchArticles(query, 1, 10000, sortMode).then(({ hits, totalHits }) => {
-      const offset = (page - 1) * limit;
-      setResults(hits.slice(offset, offset + limit));
-      setTotalHits(totalHits);
-      setLoading(false);
+    searchArticles(query, sortMode).then(({ hits, totalHits }) => {
+      if (cancelled) return;
+      setSearchResult({ key: searchKey, hits, totalHits });
     });
-  }, [query, page, sortMode, indexReady]);
 
-  // Sync input with URL
-  useEffect(() => {
-    setInputValue(query);
-  }, [query]);
+    return () => {
+      cancelled = true;
+    };
+  }, [query, sortMode, indexReady, searchKey]);
+
+  const loading = indexReady && searchResult?.key !== searchKey;
+  const totalHits =
+    searchResult?.key === searchKey ? searchResult.totalHits : 0;
+  const results =
+    searchResult?.key === searchKey
+      ? searchResult.hits.slice((page - 1) * limit, page * limit)
+      : [];
 
   // Keyboard shortcut
   useEffect(() => {
@@ -147,9 +180,9 @@ function SearchApp() {
 
   const toggleDark = useCallback(() => {
     const next = !dark;
-    setDark(next);
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
+    window.dispatchEvent(new Event("themechange"));
   }, [dark]);
 
   const clearHistory = useCallback(() => {
