@@ -3,7 +3,6 @@
 import { create, load, search as oramaSearch } from "@orama/orama";
 import type { ArticleDocument, SearchResult } from "./types";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let db: any = null;
 let dbPromise: Promise<void> | null = null;
 
@@ -39,20 +38,16 @@ export type SortMode = "relevance" | "time" | "views";
 
 export async function searchArticles(
   query: string,
-  _page: number = 1,
-  _limit: number = 10,
   sort: SortMode = "relevance"
 ): Promise<SearchResult> {
   await ensureDB();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const results: any = oramaSearch(db, {
     term: query || "",
     limit: 10000,
     ...(query ? { properties: ["title", "content", "author"] } : {}),
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let hits: any[] = results.hits;
 
   if (sort === "time" || sort === "relevance") {

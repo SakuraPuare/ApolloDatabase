@@ -89,7 +89,7 @@ async function fetchArticle(id: number): Promise<RawArticle | null> {
 }
 
 async function crawlAll(): Promise<RawArticle[]> {
-  let articles: Map<number, RawArticle> = new Map();
+  const articles: Map<number, RawArticle> = new Map();
   if (existsSync(CACHE_FILE)) {
     const cached: RawArticle[] = JSON.parse(readFileSync(CACHE_FILE, "utf-8"));
     for (const a of cached) articles.set(a.id, a);
