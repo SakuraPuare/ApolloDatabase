@@ -643,7 +643,6 @@ async function startCrawler() {
       }
     };
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       while (activeCrawls < MAX_CONCURRENT_CRAWLS && urlQueue.size > 0) {
         // 从 Set 中获取并移除一个元素
