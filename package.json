@@ -49,7 +49,7 @@
   "resolutions": {
     "postcss": "8.5.35",
     "follow-redirects": "1.16.3",
-    "cheerio/undici": "7.30.5",
+    "cheerio/undici": "8.14.1",
     "@eslint/config-array/minimatch": "11.0.21",
     "@typescript-eslint/typescript-estree/minimatch": "11.0.21",
     "eslint/minimatch": "11.0.21"
