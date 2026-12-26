@@ -3118,21 +3118,21 @@ mime-types@^2.1.35:
   dependencies:
     mime-db "1.52.0"
 
-minimatch@11.0.21, minimatch@^11.0.1:
-  version "11.0.21"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.21.tgz#c1b322af84f4a09f531df21df294ac7b144c3882"
-  integrity sha512-MhIDAXkYLC3dd86HJ0tXjjwa1f0KqNG9God8K4clEF1RoSPN2ewMH9qbglXX2r/ik/S1ihBgFUWYVre2jwTpVg==
-  dependencies:
-    "@isaacs/nonrecursive-glob-match" "^1.1.8"
-    brace-expansion "^5.0.12"
-
-minimatch@^11.0.5:
+minimatch@11.0.22, minimatch@^11.0.5:
   version "11.0.22"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.22.tgz#eef35019c2e2b3b780b7086ff562538de56e56d0"
   integrity sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==
   dependencies:
     "@isaacs/nonrecursive-glob-match" "^1.1.10"
     brace-expansion "^5.1.6"
+
+minimatch@^11.0.1:
+  version "11.0.21"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.21.tgz#c1b322af84f4a09f531df21df294ac7b144c3882"
+  integrity sha512-MhIDAXkYLC3dd86HJ0tXjjwa1f0KqNG9God8K4clEF1RoSPN2ewMH9qbglXX2r/ik/S1ihBgFUWYVre2jwTpVg==
+  dependencies:
+    "@isaacs/nonrecursive-glob-match" "^1.1.8"
+    brace-expansion "^5.0.12"
 
 minimatch@^3.1.2:
   version "3.1.5"
